@@ -1,0 +1,17 @@
+# North Pole camera footage
+
+These three fictional scenes were generated from text for this project with MiniMax Hailuo 3 Max (`minimax/hailuo-3-max`) via OpenRouter. They are not real surveillance footage or clips from chrisefrost’s repository. The North Pole camera concept comes from [the original tracker](https://github.com/chrisefrost/HomeAssistant-Santa-Tracker). No reference images or videos were submitted.
+
+Below are the exact prompts for the successful generations. The requests used 16:9 framing. The finished files have no audio and were cropped, scaled to 1280 × 720, given a consistent camera overlay and encoded as H.264 at 24 fps. The last two shots were slowed to six seconds each. The player switches cameras at the end of each clip; the shots are not seamless loops individually.
+
+## [CAM 01 · Reindeer yard](../custom_components/santa_mission_control/www/a1.mp4) — 8 seconds, requested at 768p
+
+> One continuous eight second fixed outdoor security camera view of a snowy reindeer courtyard at the North Pole at night. Photorealistic monochrome silver infrared night vision, subtle grain, wide angle lens mounted high in a corner looking slightly down, locked off, no camera motion. In the middle foreground two beautiful real adult reindeer with antlers stand next to a wooden hay trough. One lifts its head slowly to sniff falling snow, a cloud of breath, then lowers its head back to the hay. The other flicks its ears. A rustic log stable with a lit window and a string of tiny white lights, pine forest and high snowdrifts behind the yard. Calm, charming, believable candid wildlife footage. End on the same composition as the beginning, suitable for looping. Absolutely no titles, overlays, letters, clock, numbers, watermarks or graphics; these will be added later. Silent.
+
+## [CAM 02 · Toy workshop](../custom_components/santa_mission_control/www/a2.mp4) — 5 seconds requested at 480p
+
+> Fixed security camera high on the wall of Santa's rustic timber toy workshop at the North Pole. Photorealistic black and white infrared night vision, mild grain, wide angle downward shot. Two adult Christmas elves in handmade pointed felt hats and aprons, seen from the side, stand behind a workbench placing ribbons on parcels. A motorized conveyor carries a line of wrapped Christmas gifts slowly across the foreground. Wooden toy shelves and lit fir tree behind. Believable candid footage, continuous static shot, no cuts, loopable, silent. No text, timestamp or overlays.
+
+## [CAM 03 · Sleigh bay](../custom_components/santa_mission_control/www/a3.mp4) — 5 seconds requested at 480p
+
+> Fixed security camera high inside a timber sleigh hangar at the North Pole at night. Photorealistic monochrome silver infrared night vision, mild grain, wide angle downward shot. Center frame a magnificent full-size traditional Christmas sleigh with curled runners and a sack of gifts. Traditional folkloric Father Christmas, a stout elderly man with white beard, fur trimmed winter coat and soft cap, stands at the side of the sleigh in profile. He leans over to adjust a parcel in the sack then straightens back to his starting position. Barn doors open to gently falling snow and fir trees, tiny fairy lights along beams. Candid and family friendly. Locked static shot, no cuts, loopable, silent. No text, timestamp or overlays.

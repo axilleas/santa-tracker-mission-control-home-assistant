@@ -1,0 +1,13 @@
+type: custom:santa-mission-control-card
+layout: hybrid
+theme: dark
+units: metric
+language: auto
+show_gauges: true
+show_flight_path: true
+show_alcohol: false
+animated_counters: true
+show_cctv: true
+show_telemetry: true
+show_refreshments: true
+show_delivery_stats: true

@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Add simulated sleigh telemetry, counters and the Mission Control dashboard card using Santa Tracker."
+      }
+    },
+    "abort": {
+      "already_configured": "Mission Control is already configured.",
+      "missing_tracker": "Install and configure Santa Tracker by TinyJettyApps first. Enable Status, Location and Takeoff, then try again."
+    }
+  }
+}

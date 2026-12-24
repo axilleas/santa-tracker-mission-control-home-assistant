@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Προσθέστε τα όργανα του έλκηθρου, τους μετρητές και την κάρτα Mission Control με δεδομένα από το Santa Tracker."
+      }
+    },
+    "abort": {
+      "already_configured": "Το Mission Control έχει ήδη ρυθμιστεί.",
+      "missing_tracker": "Ρυθμίστε πρώτα το Santa Tracker της TinyJettyApps. Ενεργοποιήστε τους αισθητήρες Status, Location και Takeoff και δοκιμάστε ξανά."
+    }
+  }
+}

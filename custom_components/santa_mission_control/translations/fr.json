@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Ajoutez la télémétrie simulée du traîneau, les compteurs et la carte Mission Control à partir de Santa Tracker."
+      }
+    },
+    "abort": {
+      "already_configured": "Mission Control est déjà configuré.",
+      "missing_tracker": "Installez et configurez Santa Tracker de TinyJettyApps. Activez les capteurs Status, Location et Takeoff, puis réessayez."
+    }
+  }
+}

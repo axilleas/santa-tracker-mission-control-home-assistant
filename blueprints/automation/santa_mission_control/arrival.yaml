@@ -1,0 +1,78 @@
+blueprint:
+  name: Santa Mission Control – Santa is approaching
+  description: >-
+    Notify before Santa reaches the route stop nearest home, not your street.
+    Requires TinyJettyApps Santa Tracker and Santa Mission Control. Check the
+    three sensors below if you renamed them. Only a scheduled, live flight can
+    run the actions. Preview, missing data and manual runs are ignored. If the
+    reminder time has already passed, there is no catch-up notification.
+  domain: automation
+  input:
+    arrival_sensor:
+      name: Santa Tracker – arrival at home
+      default: sensor.santa_arrival_at_home
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: timestamp
+    status_sensor:
+      name: Santa Tracker – status
+      default: sensor.santa_status
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+    preview_sensor:
+      name: Santa Mission Control – preview
+      default: sensor.santa_mission_control_preview
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+    offset:
+      name: Notify before arrival
+      default: "-00:30:00"
+      selector:
+        select:
+          options:
+            - {label: 5 minutes, value: "-00:05:00"}
+            - {label: 10 minutes, value: "-00:10:00"}
+            - {label: 15 minutes, value: "-00:15:00"}
+            - {label: 30 minutes, value: "-00:30:00"}
+            - {label: 45 minutes, value: "-00:45:00"}
+            - {label: 1 hour, value: "-01:00:00"}
+            - {label: 2 hours, value: "-02:00:00"}
+    notification_actions:
+      name: Actions when Santa approaches
+      description: Keep the Home Assistant notification or replace it with your own actions.
+      default:
+        - action: persistent_notification.create
+          data:
+            title: Santa Mission Control
+            message: >-
+              Santa is approaching! The sleigh is due at the nearest route stop
+              at {{ as_timestamp(states(arrival_sensor)) | timestamp_custom('%H:%M') }}.
+      selector:
+        action: {}
+
+mode: single
+variables:
+  arrival_sensor: !input arrival_sensor
+  status_sensor: !input status_sensor
+  preview_sensor: !input preview_sensor
+triggers:
+  - trigger: time
+    at:
+      entity_id: !input arrival_sensor
+      offset: !input offset
+# Keep the guard inside the sequence: Run actions bypasses top-level conditions.
+actions:
+  - condition: template
+    value_template: >-
+      {{ trigger is defined and trigger.platform | default('') == 'time'
+         and as_timestamp(states(arrival_sensor), 0) > as_timestamp(now())
+         and states(status_sensor) in ['flying', 'at_stop']
+         and state_attr(status_sensor, 'preview') is false
+         and is_state(preview_sensor, 'off') }}
+  - sequence: !input notification_actions

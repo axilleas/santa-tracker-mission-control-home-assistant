@@ -1,0 +1,17 @@
+alias: Sleigh arriving nearby
+triggers:
+  - trigger: time
+    at:
+      entity_id: sensor.santa_arrival_at_home
+      offset: "-00:30:00"
+conditions:
+  - condition: template
+    value_template: >-
+      {{ is_state_attr('sensor.santa_status', 'preview', false)
+         and states('sensor.santa_status') in ['flying', 'at_stop']
+         and is_state('sensor.santa_mission_control_preview', 'off') }}
+actions:
+  - action: persistent_notification.create
+    data:
+      title: Santa Mission Control
+      message: The sleigh is due at the nearest route stop in about 30 minutes!
